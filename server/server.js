@@ -12,10 +12,6 @@ const userRoutes = require('./routes/userRoutes');
 const announcementRoutes = require('./routes/announcementRoutes');
 
 const app = express();
-if (process.env.NODE_ENV !== 'production' || !process.env.VERCEL) {
-  const PORT = process.env.PORT || 5000;
-  app.listen(PORT, () => console.log(`Server Wisma Tegar berjalan di port ${PORT}`));
-}
 
 // Origin lokal yang selalu diizinkan
 const localOrigins = [
@@ -68,9 +64,13 @@ app.use('/api/announcements', announcementRoutes);
 
 app.get('/', (req, res) => res.json({ message: 'API Wisma Tegar Aktif' }));
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-  console.log('Allowed CORS Origins:', allowedOrigins);
-});
+// Jalankan server lokal hanya saat tidak berada di lingkungan Vercel
+const PORT = process.env.PORT || 5000;
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Server Wisma Tegar berjalan di port ${PORT}`);
+    console.log('Allowed CORS Origins:', allowedOrigins);
+  });
+}
 
 module.exports = app;
