@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+.info-container {
+  @apply space-y-4;
+}
+
+.info-heading {
+  @apply text-base font-bold text-gray-800 flex items-center gap-2;
+}
+
+.info-list {
+  @apply space-y-3;
+}
+
+.info-card {
+  @apply bg-white rounded-2xl p-4 border border-gray-200 shadow-2xs space-y-2;
+}
+
+.info-card-date {
+  @apply inline-flex items-center gap-1 text-[11px] font-medium text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full;
+}
+
+.info-card-title {
+  @apply text-sm font-bold text-gray-900 pt-0.5;
+}
+
+.info-card-content {
+  @apply text-xs text-gray-600 leading-relaxed whitespace-pre-line;
+}

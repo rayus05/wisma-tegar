@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+.mobile-viewport {
+  @apply min-h-screen bg-slate-100 flex justify-center;
+}
+
+.mobile-shell {
+  @apply w-full max-w-md bg-gray-50 min-h-screen flex flex-col relative shadow-sm pb-20;
+}
+
+.mobile-header {
+  @apply bg-blue-600 text-white px-5 py-4 flex items-center justify-between sticky top-0 z-20 shadow-xs;
+}
+
+.mobile-content {
+  @apply flex-1 p-4 space-y-4;
+}
+
+.bottom-nav {
+  @apply fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white border-t border-gray-200 px-2 py-2 flex items-center justify-around z-30;
+}
+
+.bottom-nav-item {
+  @apply flex flex-col items-center justify-center gap-1 py-1 px-3 rounded-lg text-[11px] font-medium text-gray-500 transition-colors;
+}
+
+.bottom-nav-item.active {
+  @apply text-blue-600 font-semibold;
+}

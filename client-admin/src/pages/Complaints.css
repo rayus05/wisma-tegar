@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+.page-header {
+  @apply flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6;
+}
+
+.page-title {
+  @apply text-2xl font-bold text-gray-800;
+}
+
+.table-card {
+  @apply bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden;
+}
+
+.table-responsive {
+  @apply overflow-x-auto;
+}
+
+.data-table {
+  @apply w-full text-left text-sm text-gray-600;
+}
+
+.data-table th {
+  @apply bg-gray-50 px-6 py-3.5 font-semibold text-gray-700 border-b border-gray-200;
+}
+
+.data-table td {
+  @apply px-6 py-4 border-b border-gray-100;
+}
+
+.badge-pending {
+  @apply bg-amber-100 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-full text-xs font-semibold;
+}
+
+.badge-in-progress {
+  @apply bg-blue-100 text-blue-800 border border-blue-200 px-2.5 py-1 rounded-full text-xs font-semibold;
+}
+
+.badge-solved {
+  @apply bg-emerald-100 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-full text-xs font-semibold;
+}
+
+.btn-status-progress {
+  @apply flex items-center gap-1 px-2.5 py-1.5 bg-blue-50 text-blue-600 hover:bg-blue-100 border border-blue-200 rounded-md text-xs font-semibold transition;
+}
+
+.btn-status-solved {
+  @apply flex items-center gap-1 px-2.5 py-1.5 bg-emerald-50 text-emerald-600 hover:bg-emerald-100 border border-emerald-200 rounded-md text-xs font-semibold transition;
+}
+
+.modal-overlay {
+  @apply fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4;
+}
+
+.modal-card {
+  @apply bg-white rounded-xl shadow-xl w-full max-w-lg p-6 border border-gray-200;
+}
+
+.modal-header {
+  @apply flex items-center justify-between border-b border-gray-100 pb-4 mb-4;
+}

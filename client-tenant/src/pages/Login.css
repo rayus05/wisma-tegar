@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+.tenant-login-wrapper {
+  @apply min-h-screen bg-slate-100 flex justify-center;
+}
+
+.tenant-login-box {
+  @apply w-full max-w-md bg-white min-h-screen sm:min-h-fit sm:my-auto sm:rounded-2xl sm:shadow-md p-6 flex flex-col justify-center;
+}
+
+.brand-badge {
+  @apply w-14 h-14 bg-blue-600 text-white rounded-2xl flex items-center justify-center font-bold text-xl mx-auto mb-4 shadow-sm;
+}
+
+.tenant-login-title {
+  @apply text-2xl font-bold text-gray-900 text-center;
+}
+
+.tenant-login-subtitle {
+  @apply text-sm text-gray-500 text-center mb-8 mt-1;
+}
+
+.input-group {
+  @apply mb-4;
+}
+
+.input-label {
+  @apply block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-1.5;
+}
+
+.input-field {
+  @apply w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition;
+}
+
+.btn-login-tenant {
+  @apply w-full bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-semibold py-3.5 rounded-xl shadow-sm transition mt-2 disabled:bg-blue-300;
+}
+
+.alert-error {
+  @apply mb-5 p-3 bg-red-50 border border-red-200 text-red-600 text-xs rounded-xl text-center font-medium;
+}
