@@ -1,5 +1,5 @@
 const db = require('../config/db');
-const bcrypt = require('bcryptjs'); // sesuaikan ke 'bcrypt' jika di authController memakai paket bcrypt
+const bcrypt = require('bcryptjs');
 
 // Ambil semua akun penghuni beserta info kamar aktif (jika ada)
 exports.getTenants = async (req, res) => {
@@ -21,7 +21,7 @@ exports.getTenants = async (req, res) => {
 
 // Tambah akun penghuni baru
 exports.createTenant = async (req, res) => {
-  const { name, phone, password } = req.body;
+  const { name, phone, password } = req.body || {};
   try {
     if (!name || !phone || !password) {
       return res.status(400).json({ message: 'Nama, nomor HP, dan kata sandi wajib diisi' });
@@ -36,7 +36,7 @@ exports.createTenant = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, salt);
 
     const newUser = await db.query(
-      `INSERT INTO users (name, phone, password, role)
+      `INSERT INTO users (name, phone, password_hash, role)
        VALUES ($1, $2, $3, 'tenant')
        RETURNING id, name, phone, role, created_at`,
       [name, phone, hashedPassword]
@@ -54,7 +54,7 @@ exports.createTenant = async (req, res) => {
 // Edit data penghuni & reset password (opsional)
 exports.updateTenant = async (req, res) => {
   const { id } = req.params;
-  const { name, phone, password } = req.body;
+  const { name, phone, password } = req.body || {};
   try {
     const duplicate = await db.query(
       'SELECT id FROM users WHERE phone = $1 AND id != $2',
@@ -69,7 +69,7 @@ exports.updateTenant = async (req, res) => {
       const salt = await bcrypt.genSalt(10);
       const hashedPassword = await bcrypt.hash(password, salt);
       result = await db.query(
-        `UPDATE users SET name = $1, phone = $2, password = $3
+        `UPDATE users SET name = $1, phone = $2, password_hash = $3
          WHERE id = $4 AND role = 'tenant'
          RETURNING id, name, phone`,
         [name, phone, hashedPassword, id]
