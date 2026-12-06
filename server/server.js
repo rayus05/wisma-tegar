@@ -48,7 +48,6 @@ const corsOptions = {
 
 // Pasang CORS paling atas sebelum middleware & route lainnya
 app.use(cors(corsOptions));
-app.options('*', cors(corsOptions));
 
 app.use(express.json({ limit: '5mb' }));
 app.use(express.urlencoded({ limit: '5mb', extended: true }));
